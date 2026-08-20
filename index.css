@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background: #0a0a0f;
+  color: #f2f2f7;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 999px;
+}
+
+/* Utility for the mobile app "frame" so it looks good in a desktop browser too */
+.app-frame {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0f;
+}
+
+@media (min-width: 481px) {
+  .app-frame {
+    height: min(100dvh, 900px);
+    margin-top: env(safe-area-inset-top, 0);
+    border-radius: 28px;
+    box-shadow: 0 0 0 1px #1e1e2b, 0 20px 60px rgba(0, 0, 0, 0.5);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+}
